@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico do atendimento · Fourth Wave</title>
+<meta name="description" content="Descubra em 3 minutos em que onda está o atendimento do seu negócio e quanto tempo a IA pode devolver para a sua equipe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0A1311;--ink2:#0F1C19;--ink3:#14241F;--line:rgba(234,244,240,.12);--fg:#EAF4F0;--muted:#9FBDB2;--dim:#6F8D83;--mint:#5FE3B5;--sky:#7CC4FF;--warn:#E2B25A;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;--body:"Inter",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(700px 480px at 85% 0%,rgba(95,227,181,.14),transparent 70%),radial-gradient(600px 460px at 0% 100%,rgba(124,196,255,.10),transparent 70%),var(--ink);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{padding-block:20px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.logo svg{width:34px;height:22px}
+.g{background:linear-gradient(90deg,var(--mint),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.back{font-family:var(--mono);font-size:.82rem;color:var(--muted);text-decoration:none}
+main{padding-block:40px 80px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.08;margin-top:12px}
+h2{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.2}
+p{margin:0}
+.muted{color:var(--muted)}
+.progress{height:6px;background:var(--ink3);border-radius:999px;overflow:hidden;margin:28px 0 8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .3s ease}
+.count{font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+.card{margin-top:22px;background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.q h2{margin-bottom:6px}
+.hint{font-size:.92rem;color:var(--dim);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--ink3);transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(95,227,181,.5)}
+.opt input{accent-color:#5FE3B5;width:18px;height:18px;flex:0 0 auto}
+.opt.sel{border-color:var(--mint);background:rgba(95,227,181,.08)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{font-family:var(--mono);font-size:.92rem;font-weight:600;border:0;cursor:pointer;padding:14px 22px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.p{background:linear-gradient(90deg,var(--mint),var(--sky));color:#06110E}
+.btn.s{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-within{outline:2px solid var(--sky);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--fg);font:inherit}
+.field input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted);margin-top:4px}
+.consent input{accent-color:#5FE3B5;margin-top:4px}
+.err{color:var(--warn);font-size:.88rem;margin-top:10px;min-height:1.2em}
+.waves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.w{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+.w b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--muted);margin-top:4px}
+.w.on{border-color:var(--mint);background:rgba(95,227,181,.10);color:var(--mint)}
+.w.on b{color:var(--fg)}
+@media (max-width:520px){.waves{grid-template-columns:repeat(2,1fr)}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.kpi{background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.88rem;color:var(--muted);margin-top:6px}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+.recs{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.recs li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--ink3)}
+.recs li span{font-family:var(--mono);color:var(--mint)}
+.recs li b{display:block;font-family:var(--display);font-size:1rem;margin-bottom:2px}
+.small{font-size:.82rem;color:var(--dim)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Fourth Wave, início">
+      <svg viewBox="0 0 52 34" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5FE3B5"/><stop offset="1" stop-color="#7CC4FF"/></linearGradient></defs><path d="M3 30c8 0 12-4 23-4s15 4 23 4" stroke="#2C4A42" stroke-width="3.4" stroke-linecap="round"/><path d="M3 22c8 0 12-4 23-4s15 4 23 4" stroke="#3B6A5D" stroke-width="3.4" stroke-linecap="round"/><path d="M3 14c8 0 12-4 23-4s15 4 23 4" stroke="#4E9A82" stroke-width="3.4" stroke-linecap="round"/><path d="M3 6c8 0 12-4 23-4s15 4 23 4" stroke="url(#lg)" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <span>fourth <span class="g">wave</span></span>
+    </a>
+    <a class="back" href="index.html">← voltar ao site</a>
+  </div>
+</header>
+
+<!-- formulário estático para a Netlify detectar os campos -->
+<form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="nome"><input name="email"><input name="celular"><input name="negocio"><input name="cidade">
+  <input name="tipo"><input name="canais"><input name="volume"><input name="quem_responde"><input name="tempo_resposta">
+  <input name="perguntas_repetidas"><input name="fora_do_horario"><input name="automacao"><input name="maior_dor">
+  <input name="onda"><input name="pontuacao"><input name="horas_mes"><input name="consentimento"><input name="bot-field">
+</form>
+
+<main>
+  <div class="wrap">
+    <section id="intro">
+      <span class="eyebrow">Diagnóstico gratuito · 3 minutos</span>
+      <h1>Em que onda está o <span class="g">atendimento</span> do seu negócio?</h1>
+      <p class="muted" style="margin-top:16px;max-width:600px">Responda 9 perguntas rápidas e descubra quanto tempo a sua equipe gasta com perguntas repetidas e o que a IA pode assumir sem tirar o cuidado humano do seu atendimento.</p>
+      <div class="nav" style="justify-content:flex-start"><button class="btn p" id="start">Começar o diagnóstico →</button></div>
+      <p class="small" style="margin-top:14px">Sem custo e sem compromisso. O resultado aparece na hora.</p>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="count" id="count"></div>
+      <div class="card q" id="qcard"></div>
+      <div class="nav"><button class="btn s" id="prev">← Voltar</button><button class="btn p" id="next" disabled>Continuar →</button></div>
+    </section>
+
+    <section id="lead" hidden>
+      <div class="progress"><i style="width:100%"></i></div>
+      <div class="card">
+        <span class="eyebrow">Último passo</span>
+        <h2 style="margin-top:8px">Para onde enviamos o seu diagnóstico?</h2>
+        <p class="hint" style="margin-top:6px">O resultado aparece logo depois, nesta tela.</p>
+        <form id="leadForm" novalidate>
+          <div class="field"><label for="f_nome">Seu nome</label><input id="f_nome" name="nome" autocomplete="name" required></div>
+          <div class="row">
+            <div class="field"><label for="f_email">E-mail</label><input id="f_email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f_cel">Celular com DDD (WhatsApp)</label><input id="f_cel" name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" required></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="f_neg">Nome do negócio</label><input id="f_neg" name="negocio" autocomplete="organization"></div>
+            <div class="field"><label for="f_cid">Cidade</label><input id="f_cid" name="cidade" autocomplete="address-level2"></div>
+          </div>
+          <input type="text" name="bot-field" id="f_bot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <label class="consent"><input type="checkbox" id="f_ok" required> Autorizo a Fourth Wave a usar estes dados para enviar o diagnóstico e entrar em contato sobre o meu atendimento. Os dados não são compartilhados com terceiros, e posso pedir a exclusão a qualquer momento.</label>
+          <div class="err" id="err"></div>
+          <div class="nav"><button type="button" class="btn s" id="leadBack">← Voltar</button><button type="submit" class="btn p" id="send">Ver meu diagnóstico →</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <span class="eyebrow">Seu diagnóstico</span>
+      <h1 id="rTitle"></h1>
+      <p class="muted" id="rText" style="margin-top:14px"></p>
+      <div class="waves" id="rWaves"></div>
+      <div class="kpis">
+        <div class="kpi"><div class="v g" id="rHours"></div><div class="l">horas por mês com perguntas que se repetem</div></div>
+        <div class="kpi"><div class="v" id="rScore"></div><div class="l">pontuação de maturidade do atendimento, de 0 a 100</div></div>
+      </div>
+      <h2 style="margin-top:36px">O que fazer primeiro</h2>
+      <ul class="recs" id="rRecs"></ul>
+      <div class="card" style="margin-top:28px">
+        <h2>Quer colocar isso em prática?</h2>
+        <p class="muted" style="margin-top:8px">Em uma conversa de 20 minutos, a gente olha o seu caso e monta o plano com você. Também vamos entrar em contato pelo WhatsApp que você informou.</p>
+        <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn p" href="https://ig.me/m/_fourthwave" target="_blank" rel="noopener">Marcar minha conversa →</a><a class="btn s" href="index.html">Conhecer a Fourth Wave</a></div>
+      </div>
+      <p class="small" style="margin-top:16px">As horas são uma estimativa a partir das suas respostas e servem como ponto de partida para a conversa.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+const Q=[
+ {id:'tipo',t:'Qual é o tipo do seu negócio?',o:['Restaurante, padaria ou lanchonete','Loja ou comércio','Franquia','Distribuidora ou atacado','Serviços','Outro']},
+ {id:'canais',t:'Por onde os clientes mais falam com você?',h:'Pode marcar mais de uma opção.',m:true,o:['WhatsApp','Instagram','Telefone','Site ou e-mail','Aplicativos de entrega']},
+ {id:'volume',t:'Quantas mensagens o negócio recebe por dia, em todos os canais juntos?',o:['Até 20','De 20 a 50','De 50 a 150','Mais de 150']},
+ {id:'quem_responde',t:'Quem responde os clientes hoje?',o:['Eu mesmo, o dono','Uma pessoa da equipe','Uma equipe dedicada ao atendimento']},
+ {id:'tempo_resposta',t:'Quanto tempo o cliente costuma esperar pela primeira resposta?',o:['Poucos minutos','Até 1 hora','Algumas horas','Só no dia seguinte']},
+ {id:'perguntas_repetidas',t:'Quais perguntas mais se repetem no seu atendimento?',h:'Pode marcar mais de uma opção.',m:true,o:['Horário de funcionamento','Preço, cardápio ou catálogo','Entrega e frete','Status do pedido','Formas de pagamento','Disponibilidade de produto']},
+ {id:'fora_do_horario',t:'O que acontece quando o cliente chama fora do horário?',o:['Fica sem resposta até o dia seguinte','Às vezes alguém responde','Eu respondo pelo celular, mesmo fora do horário','Já existe uma resposta automática']},
+ {id:'automacao',t:'Você já usa alguma automação no atendimento?',o:['Nenhuma','Só mensagem de saudação ou ausência','Um robô com menu de opções','Um assistente com inteligência artificial']},
+ {id:'maior_dor',t:'Qual é a sua maior dor no atendimento hoje?',o:['Perco vendas pela demora','A equipe vive sobrecarregada','Respondo tudo sozinho e não tenho tempo para o negócio','Os clientes reclamam do atendimento','Não sei por onde começar com IA']}
+];
+const A={};let i=0;
+const $=s=>document.querySelector(s);
+function show(id){['intro','quiz','lead','result'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+  const q=Q[i];$('#bar').style.width=(i/Q.length*100)+'%';$('#count').textContent=`Pergunta ${i+1} de ${Q.length}`;
+  const sel=A[q.id]||(q.m?[]:null);
+  $('#qcard').innerHTML=`<h2>${q.t}</h2><p class="hint">${q.h||'Escolha uma opção.'}</p><div class="opts">${q.o.map((o,k)=>{const on=q.m?sel.includes(o):sel===o;return `<label class="opt${on?' sel':''}"><input type="${q.m?'checkbox':'radio'}" name="q" value="${k}" ${on?'checked':''}> <span>${o}</span></label>`}).join('')}</div>`;
+  $('#qcard').querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
+    const v=q.o[+inp.value];
+    if(q.m){const s=new Set(A[q.id]||[]);inp.checked?s.add(v):s.delete(v);A[q.id]=[...s]}else{A[q.id]=v}
+    render();if(!q.m)setTimeout(()=>{if(i<Q.length-1){i++;render()}else{show('lead')}},180);
+  }));
+  $('#prev').disabled=i===0;
+  $('#next').disabled=q.m?!(A[q.id]&&A[q.id].length):!A[q.id];
+}
+$('#start').onclick=()=>{show('quiz');render()};
+$('#prev').onclick=()=>{if(i>0){i--;render()}};
+$('#next').onclick=()=>{if(i<Q.length-1){i++;render()}else{show('lead')}};
+$('#leadBack').onclick=()=>{show('quiz');i=Q.length-1;render()};
+
+function calc(){
+  let s=0;
+  s+={'Poucos minutos':25,'Até 1 hora':16,'Algumas horas':8,'Só no dia seguinte':0}[A.tempo_resposta]||0;
+  s+={'Fica sem resposta até o dia seguinte':0,'Às vezes alguém responde':6,'Eu respondo pelo celular, mesmo fora do horário':8,'Já existe uma resposta automática':15}[A.fora_do_horario]||0;
+  s+={'Nenhuma':0,'Só mensagem de saudação ou ausência':10,'Um robô com menu de opções':20,'Um assistente com inteligência artificial':35}[A.automacao]||0;
+  s+={'Eu mesmo, o dono':5,'Uma pessoa da equipe':10,'Uma equipe dedicada ao atendimento':15}[A.quem_responde]||0;
+  s+=Math.min((A.canais||[]).length,3)*3;
+  s=Math.min(100,s);
+  const onda=s<=30?1:s<=55?2:s<=80?3:4;
+  const vol={'Até 20':12,'De 20 a 50':35,'De 50 a 150':100,'Mais de 150':200}[A.volume]||20;
+  const rep=Math.min(0.7,0.2+(A.perguntas_repetidas||[]).length*0.1);
+  const horas=Math.max(1,Math.round(vol*rep*3*26/60));
+  return {s,onda,horas};
+}
+function recs(){
+  const r=[];const rp=A.perguntas_repetidas||[];
+  if(rp.length) r.push(['Respostas prontas para o que mais se repete',`Comece por ${rp.slice(0,3).map(x=>x.toLowerCase()).join(', ')}. Essas perguntas podem ter resposta automática no ${(A.canais||['WhatsApp'])[0]}, com a sua linguagem e o seu jeito de atender.`]);
+  if(['Algumas horas','Só no dia seguinte'].includes(A.tempo_resposta)) r.push(['Primeira resposta em segundos','Quem espera horas costuma comprar do concorrente. Um assistente responde na hora e já adianta o pedido para a equipe.']);
+  if(['Fica sem resposta até o dia seguinte','Eu respondo pelo celular, mesmo fora do horário'].includes(A.fora_do_horario)) r.push(['Atendimento fora do horário sem você no celular','A IA atende à noite e nos fins de semana e deixa para a equipe só o que precisa de gente na manhã seguinte.']);
+  if(A.quem_responde==='Eu mesmo, o dono'||A.maior_dor==='Respondo tudo sozinho e não tenho tempo para o negócio') r.push(['Tirar o atendimento repetido das suas mãos','Você volta a ter tempo para cuidar do negócio, e o cliente continua bem atendido.']);
+  if(A.automacao==='Um robô com menu de opções') r.push(['Trocar o menu por conversa de verdade','Robô de menu cansa o cliente. Um assistente com IA entende a pergunta escrita do jeito que o cliente fala.']);
+  r.push(['Passagem certa para uma pessoa','Reclamações, pedidos especiais e casos delicados continuam com a sua equipe, que recebe a conversa já resumida.']);
+  return r.slice(0,4);
+}
+const ONDAS=['Balcão e telefone','E-mail e site','Todos os canais','IA + pessoas'];
+const TXT={
+ 1:'O seu atendimento ainda depende quase todo de alguém disponível na hora certa. É aqui que a IA mais faz diferença, porque cada pergunta repetida que sai da mão da equipe vira tempo de volta.',
+ 2:'Você já atende por canais digitais, mas a resposta ainda depende de uma pessoa livre. Com respostas automáticas bem feitas, o cliente deixa de esperar e a equipe para de repetir as mesmas informações.',
+ 3:'O seu negócio já está em vários canais, e o desafio agora é dar conta de todos sem sobrecarregar a equipe. A IA entra para assumir o que se repete e organizar o que precisa de gente.',
+ 4:'Você já está na quarta onda. O próximo passo é medir e ajustar: ver o que a IA resolve, onde ela passa para a equipe e como isso aparece em vendas e satisfação.'
+};
+function enc(d){return Object.keys(d).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(d[k])).join('&')}
+$('#leadForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=$('#f_nome').value.trim(),email=$('#f_email').value.trim(),cel=$('#f_cel').value.replace(/\D/g,'');
+  let msg='';
+  if(!nome)msg='Informe o seu nome.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))msg='Confira o e-mail, ele parece incompleto.';
+  else if(cel.length<10||cel.length>13)msg='Informe o celular com DDD, por exemplo (27) 99999-9999.';
+  else if(!$('#f_ok').checked)msg='Para continuar, marque a autorização de uso dos dados.';
+  $('#err').textContent=msg;if(msg)return;
+  const r=calc();
+  const data={'form-name':'diagnostico',nome,email,celular:$('#f_cel').value.trim(),negocio:$('#f_neg').value.trim(),cidade:$('#f_cid').value.trim(),
+    tipo:A.tipo||'',canais:(A.canais||[]).join(', '),volume:A.volume||'',quem_responde:A.quem_responde||'',tempo_resposta:A.tempo_resposta||'',
+    perguntas_repetidas:(A.perguntas_repetidas||[]).join(', '),fora_do_horario:A.fora_do_horario||'',automacao:A.automacao||'',maior_dor:A.maior_dor||'',
+    onda:'Onda '+r.onda,pontuacao:r.s,horas_mes:r.horas,consentimento:'sim','bot-field':$('#f_bot').value};
+  $('#send').disabled=true;$('#send').textContent='Um momento…';
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})}catch(_){}
+  const primeiro=nome.split(' ')[0];
+  $('#rTitle').innerHTML=`${primeiro}, o seu atendimento está na <span class="g">onda ${r.onda}</span>`;
+  $('#rText').textContent=TXT[r.onda];
+  $('#rWaves').innerHTML=ONDAS.map((o,k)=>`<div class="w${k+1===r.onda?' on':''}">ONDA 0${k+1}<b>${o}</b></div>`).join('');
+  $('#rHours').textContent='≈ '+r.horas+' h';
+  $('#rScore').textContent=r.s;
+  $('#rRecs').innerHTML=recs().map((x,k)=>`<li><span>0${k+1}</span><div><b>${x[0]}</b><span style="color:var(--muted);font-family:var(--body)">${x[1]}</span></div></li>`).join('');
+  show('result');
+});
+</script>
+</body>
+</html>
