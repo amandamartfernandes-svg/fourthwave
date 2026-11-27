@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harbor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: landing escura do Harbor; o centro é uma demo clicável da página 360° de um cliente fictício */
+:root{--ink:#0A1311;--ink2:#0F1C19;--ink3:#14241F;--line:rgba(234,244,240,.12);--fg:#EAF4F0;--muted:#9FBDB2;--dim:#6F8D83;
+  --mint:#5FE3B5;--sky:#7CC4FF;--ok:#5FE3B5;--mid:#E2B25A;--bad:#F07A6A;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;--body:"Inter",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.12}
+p{margin:0}
+a{color:inherit}
+.g{background:linear-gradient(90deg,var(--mint),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.btn{font-family:var(--mono);font-size:.9rem;font-weight:600;border:0;cursor:pointer;padding:13px 20px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.p{background:linear-gradient(90deg,var(--mint),var(--sky));color:#06110E}
+.btn.s{border:1px solid var(--line);color:var(--fg);background:transparent}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,19,17,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.brand b{font-family:var(--display);font-size:1.2rem}
+.brand small{font-family:var(--mono);font-size:.7rem;color:var(--dim);margin-left:4px}
+.links{display:flex;gap:24px;font-size:.92rem;color:var(--muted)}
+.links a{text-decoration:none}.links a:hover{color:var(--fg)}
+@media (max-width:820px){.links{display:none}}
+.hero{position:relative;overflow:hidden;padding-block:70px 60px;background:radial-gradient(700px 460px at 85% 0%,rgba(95,227,181,.15),transparent 70%),radial-gradient(600px 440px at 0% 100%,rgba(124,196,255,.12),transparent 70%)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.03;letter-spacing:-.035em;max-width:880px;margin-top:16px}
+.hero p.lead{font-size:1.15rem;color:#C9DDD6;margin-top:20px;max-width:680px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.areas span{font-family:var(--mono);font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+section{padding-block:80px;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--ink2)}
+.box h3{font-size:1.15rem;margin-bottom:12px}
+.box ul{margin:0;padding-left:18px;color:#C9DDD6}
+.box li{margin:6px 0}
+.box.bad{border-color:rgba(240,122,106,.35)}
+.box.good{border-color:rgba(95,227,181,.45);background:linear-gradient(180deg,rgba(95,227,181,.08),var(--ink2))}
+
+/* demo */
+.demo{margin-top:34px;border:1px solid var(--line);border-radius:22px;background:var(--ink2);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.4)}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--ink3)}
+.dbar .crumb{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.role{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.role select{background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit}
+.dhead{display:grid;grid-template-columns:1fr auto;gap:18px;padding:22px 22px 6px;align-items:start}
+@media (max-width:700px){.dhead{grid-template-columns:1fr}}
+.cname{display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:linear-gradient(135deg,var(--mint),var(--sky));color:#06110E;font-size:1.2rem}
+.cname h3{font-size:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-family:var(--mono);font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.health{text-align:right}
+.health .v{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1}
+.health .l{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.alertbar{margin:14px 22px 0;padding:12px 14px;border-radius:12px;background:rgba(240,122,106,.1);border:1px solid rgba(240,122,106,.35);font-size:.9rem}
+.alertbar b{color:var(--bad)}
+.dtabs{display:flex;gap:4px;flex-wrap:wrap;padding:16px 22px 0;border-bottom:1px solid var(--line)}
+.dtab{font-family:var(--mono);font-size:.8rem;padding:9px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.dtab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--mint)}
+.dbody{padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media (max-width:860px){.dbody{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv div{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.kv small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.kv b{font-family:var(--display);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.locked{color:var(--dim);font-family:var(--mono);font-size:.85rem}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:.88rem}
+.tl .d{font-family:var(--mono);font-size:.74rem;color:var(--dim);padding-top:2px}
+.tl .t{padding-left:12px;border-left:2px solid var(--line)}
+.tl .t i{font-style:normal;font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:999px;margin-right:6px}
+.c-com{background:rgba(124,196,255,.14);color:var(--sky)}.c-cs{background:rgba(95,227,181,.14);color:var(--mint)}.c-sup{background:rgba(226,178,90,.14);color:var(--mid)}.c-fin{background:rgba(240,122,106,.14);color:var(--bad)}.c-mkt{background:rgba(200,160,255,.14);color:#C8A0FF}
+.side h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--dim);margin:0 0 10px;text-transform:uppercase}
+.note{font-size:.82rem;color:var(--dim);padding:0 22px 20px}
+
+/* funil */
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:30px}
+.fstep{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--ink2);position:relative}
+.fstep .n{font-family:var(--display);font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.fstep .a{font-family:var(--mono);font-size:.72rem;color:var(--dim);margin-top:6px}
+.fstep .bar{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--sky));margin-top:12px}
+@media (max-width:820px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.steps3 .box h3{display:flex;gap:10px;align-items:baseline}
+.steps3 .box h3 span{font-family:var(--mono);font-size:.8rem;color:var(--mint)}
+@media (max-width:820px){.steps3{grid-template-columns:1fr}}
+/* form */
+.formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+@media (max-width:860px){.formwrap{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.9rem;color:var(--muted)}
+.field input,.field select{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);font:inherit}
+.field input:focus,.field select:focus{outline:2px solid var(--sky)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:6px;font-size:.88rem;padding:7px 11px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--muted)}
+.checks input{accent-color:#5FE3B5}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin-top:4px}
+.consent input{accent-color:#5FE3B5;margin-top:4px}
+.err{color:var(--mid);font-size:.88rem;min-height:1.2em;margin-top:8px}
+.okmsg{padding:20px;border-radius:16px;border:1px solid rgba(95,227,181,.45);background:rgba(95,227,181,.08)}
+footer{padding-block:30px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#topo" aria-label="Harbor, início">
+      <svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#5FE3B5"/><stop offset="1" stop-color="#7CC4FF"/></linearGradient></defs>
+        <rect x="2" y="2" width="26" height="26" rx="8" stroke="url(#hg)" stroke-width="2"/>
+        <path d="M8 11h14M8 15h14M8 19h14" stroke="#3B6A5D" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="3.2" fill="url(#hg)"/></svg>
+      <b>harbor</b><small>by fourth wave</small>
+    </a>
+    <nav class="links" aria-label="Seções"><a href="#demo">Demonstração</a><a href="#como">Como funciona</a><a href="#para-quem">Para quem</a></nav>
+    <a class="btn p" href="#solicitar">Solicitar demo</a>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap">
+    <span class="eyebrow">Plataforma de operações</span>
+    <h1>O lugar onde toda a operação da sua empresa <span class="g">se encontra</span></h1>
+    <p class="lead">O Harbor junta em uma tela só tudo o que as áreas sabem sobre cada cliente. Comercial, CS, suporte, financeiro e marketing passam a enxergar o mesmo cliente, com a mesma história, e cada pessoa vê o que o seu perfil permite.</p>
+    <div class="ctas"><a class="btn p" href="#solicitar">Solicitar uma demonstração →</a><a class="btn s" href="#demo">Ver como funciona</a></div>
+    <div class="areas"><span>Comercial</span><span>Customer Success</span><span>Suporte</span><span>Financeiro</span><span>Marketing</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">O problema</span>
+    <h2 style="margin-top:12px;max-width:780px">Hoje, cada área enxerga só um pedaço do cliente</h2>
+    <div class="split">
+      <div class="box bad"><h3>Sem o Harbor</h3><ul>
+        <li>O comercial fecha a renovação sem saber que o cliente abriu cinco chamados no mês</li>
+        <li>O financeiro cobra uma fatura enquanto o suporte ainda resolve um erro na conta</li>
+        <li>O CS descobre a insatisfação quando o pedido de cancelamento já chegou</li>
+        <li>Cada resposta exige mensagens para três áreas e uma planilha que ninguém atualiza</li>
+      </ul></div>
+      <div class="box good"><h3>Com o Harbor</h3><ul>
+        <li>Uma página por cliente, com a história completa de todas as áreas</li>
+        <li>Alertas automáticos quando sinais de áreas diferentes indicam risco</li>
+        <li>O funil da empresa inteira, do primeiro contato à renovação</li>
+        <li>Acesso por perfil, para cada pessoa ver o que precisa</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <span class="eyebrow">Demonstração</span>
+    <h2 style="margin-top:12px">Um cliente, todas as áreas, uma tela</h2>
+    <p class="muted" style="margin-top:12px;max-width:700px">Explore as abas e troque o perfil de acesso para ver o que cada área enxerga. A empresa e os dados são fictícios.</p>
+
+    <div class="demo">
+      <div class="dbar">
+        <span class="crumb">Clientes / Rede Grão Dourado</span>
+        <label class="role" for="role">Ver como
+          <select id="role"><option value="gestao">Gestão (acesso total)</option><option value="comercial">Comercial</option><option value="suporte">Suporte</option><option value="financeiro">Financeiro</option></select>
+        </label>
+      </div>
+      <div class="dhead">
+        <div class="cname"><div class="avatar">GD</div><div><h3>Rede Grão Dourado</h3><div class="chips"><span class="chip">Padarias · 6 lojas</span><span class="chip">Cliente desde mar/2025</span><span class="chip">Plano Pro</span></div></div></div>
+        <div class="health"><div class="v" style="color:var(--mid)">58</div><div class="l">SAÚDE DO CLIENTE · CAIU 21 PONTOS EM 30 DIAS</div></div>
+      </div>
+      <div class="alertbar"><b>Risco de cancelamento:</b> fatura vencida há 12 dias, 3 chamados abertos e renovação em 40 dias. Sugestão: o CS liga esta semana, com o suporte junto.</div>
+      <div class="dtabs" role="tablist" id="dtabs"></div>
+      <div class="dbody">
+        <div id="dmain"></div>
+        <div class="side"><h4>Linha do tempo de todas as áreas</h4><ul class="tl" id="tl"></ul></div>
+      </div>
+      <p class="note" id="rolenote"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">O funil da empresa inteira</span>
+    <h2 style="margin-top:12px;max-width:760px">Do primeiro contato à renovação, no mesmo lugar</h2>
+    <div class="funnel">
+      <div class="fstep"><div class="n">1.240</div><div class="a">LEADS · marketing</div><div class="bar" style="width:100%"></div></div>
+      <div class="fstep"><div class="n">310</div><div class="a">OPORTUNIDADES · comercial</div><div class="bar" style="width:62%"></div></div>
+      <div class="fstep"><div class="n">96</div><div class="a">NOVOS CLIENTES · comercial</div><div class="bar" style="width:40%"></div></div>
+      <div class="fstep"><div class="n">412</div><div class="a">CLIENTES ATIVOS · CS e suporte</div><div class="bar" style="width:55%"></div></div>
+      <div class="fstep"><div class="n">88%</div><div class="a">RENOVAÇÃO · CS e financeiro</div><div class="bar" style="width:88%"></div></div>
+    </div>
+    <p class="dim" style="margin-top:12px;font-size:.85rem">Números ilustrativos.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <span class="eyebrow">Como funciona</span>
+    <h2 style="margin-top:12px">Sem trocar as ferramentas que a sua empresa já usa</h2>
+    <div class="steps3">
+      <div class="box"><h3><span>01</span>Conecte</h3><p class="muted">O Harbor se conecta às ferramentas que cada área já usa, como CRM, atendimento, financeiro e planilhas.</p></div>
+      <div class="box"><h3><span>02</span>Unifique</h3><p class="muted">Os dados de todas as áreas se juntam na página de cada cliente, com uma linha do tempo única e a saúde do cliente calculada sozinha.</p></div>
+      <div class="box"><h3><span>03</span>Compartilhe</h3><p class="muted">Cada pessoa vê o que o seu perfil permite, e os alertas avisam a área certa quando um cliente precisa de atenção.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <span class="eyebrow">Para quem é</span>
+    <h2 style="margin-top:12px;max-width:760px">Empresas pequenas e médias que cresceram mais rápido do que as suas ferramentas</h2>
+    <div class="split">
+      <div class="box"><h3>Faz sentido se</h3><ul><li>Você tem de 2 a 6 áreas que atendem o mesmo cliente</li><li>As informações vivem em ferramentas e planilhas diferentes</li><li>Você descobre os problemas tarde demais</li></ul></div>
+      <div class="box"><h3>O que você ganha</h3><ul><li>Menos mensagens entre áreas para responder um cliente</li><li>Risco de cancelamento visto com antecedência</li><li>Reuniões de gestão com números que todo mundo enxerga</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="solicitar">
+  <div class="wrap formwrap">
+    <div>
+      <span class="eyebrow">Solicitar demonstração</span>
+      <h2 style="margin-top:12px">Veja o Harbor com a realidade da sua empresa</h2>
+      <p class="muted" style="margin-top:14px">O Harbor está em fase de construção com as primeiras empresas parceiras. Na demonstração, de 30 minutos, a gente entende como a sua operação funciona hoje e mostra como ficaria a página dos seus clientes.</p>
+    </div>
+    <div class="box">
+      <form id="demoForm" name="demo-harbor" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="demo-harbor">
+        <div class="row"><div class="field"><label for="h_nome">Nome</label><input id="h_nome" name="nome" autocomplete="name" required></div><div class="field"><label for="h_cargo">Cargo</label><input id="h_cargo" name="cargo" autocomplete="organization-title"></div></div>
+        <div class="row"><div class="field"><label for="h_email">E-mail</label><input id="h_email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="h_cel">Celular com DDD</label><input id="h_cel" name="celular" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
+        <div class="row"><div class="field"><label for="h_emp">Empresa</label><input id="h_emp" name="empresa" autocomplete="organization" required></div>
+          <div class="field"><label for="h_tam">Tamanho da equipe</label><select id="h_tam" name="tamanho"><option value="">Escolha</option><option>Até 10 pessoas</option><option>De 11 a 50 pessoas</option><option>De 51 a 200 pessoas</option><option>Mais de 200 pessoas</option></select></div></div>
+        <div class="field"><label>Quais áreas atendem o mesmo cliente?</label><div class="checks" id="h_areas">
+          <label><input type="checkbox" value="Comercial">Comercial</label><label><input type="checkbox" value="CS">CS</label><label><input type="checkbox" value="Suporte">Suporte</label><label><input type="checkbox" value="Financeiro">Financeiro</label><label><input type="checkbox" value="Marketing">Marketing</label></div></div>
+        <input type="hidden" name="areas" id="h_areas_val">
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <label class="consent"><input type="checkbox" id="h_ok"> Autorizo a Fourth Wave a usar estes dados para agendar a demonstração e entrar em contato. Os dados não são compartilhados com terceiros.</label>
+        <div class="err" id="h_err"></div>
+        <button class="btn p" type="submit" id="h_send">Quero a demonstração →</button>
+      </form>
+      <div class="okmsg" id="h_ok_msg" hidden><h3>Pedido recebido!</h3><p class="muted" style="margin-top:8px">Vamos entrar em contato em até 2 dias úteis pelo e-mail ou pelo celular que você informou para marcar a demonstração.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>harbor · by fourth wave</span><span>o lugar onde toda a operação da sua empresa se encontra</span></div></footer>
+
+<script>
+const TABS={
+ geral:{n:'Visão geral',kv:[['Receita mensal','R$ 4.800','financeiro'],['Contrato','12 meses · renova em 40 dias','comercial'],['Chamados abertos','3','suporte'],['Satisfação no suporte','72%','suporte'],['Uso da plataforma','−35% em 30 dias','cs'],['Última campanha','Black Friday · 18% de abertura','mkt']]},
+ com:{n:'Comercial',kv:[['Dono da conta','Lucas M.','comercial'],['Contrato','12 meses · renova em 40 dias','comercial'],['Potencial de expansão','+4 lojas em 2027','comercial'],['Última reunião','08/11 · apresentação do plano Max','comercial']]},
+ cs:{n:'CS',kv:[['Responsável','Marina T.','cs'],['Saúde do cliente','58 · caiu 21 pontos','cs'],['Uso da plataforma','−35% em 30 dias','cs'],['Próxima ação','Ligação de acompanhamento','cs']]},
+ sup:{n:'Suporte',kv:[['Chamados abertos','3','suporte'],['Chamados no mês','9 · média da carteira: 2','suporte'],['Tema mais frequente','Integração do caixa','suporte'],['Satisfação','72%','suporte']]},
+ fin:{n:'Financeiro',kv:[['Receita mensal','R$ 4.800','financeiro'],['Fatura em aberto','R$ 4.800 · vencida há 12 dias','financeiro'],['Forma de pagamento','Boleto','financeiro'],['Histórico','2 atrasos em 9 meses','financeiro']]},
+ mkt:{n:'Marketing',kv:[['Origem','Indicação de outro cliente','mkt'],['Última campanha','Black Friday · 18% de abertura','mkt'],['Evento','Participou do webinar de out/2026','mkt'],['Indicações feitas','1','mkt']]}
+};
+const TL=[['25/11','c-sup','Suporte','Chamado aberto: o caixa da loja 4 não sincroniza'],['22/11','c-fin','Financeiro','Fatura de novembro venceu sem pagamento'],['18/11','c-cs','CS','Uso da plataforma caiu 35% no mês'],['12/11','c-mkt','Marketing','Abriu a campanha de Black Friday'],['08/11','c-com','Comercial','Reunião sobre o plano Max, sem decisão'],['30/10','c-sup','Suporte','Dois chamados sobre a integração do caixa']];
+const ACESSO={gestao:['comercial','cs','suporte','financeiro','mkt'],comercial:['comercial','cs','suporte','mkt'],suporte:['suporte','cs','comercial','mkt'],financeiro:['financeiro','comercial','cs']};
+const NOTE={gestao:'Gestão vê tudo, de todas as áreas.',comercial:'O comercial vê o relacionamento e o atendimento, mas não os detalhes de cobrança.',suporte:'O suporte vê o contexto do cliente, mas não os valores financeiros.',financeiro:'O financeiro vê cobrança, contrato e saúde do cliente, mas não o conteúdo dos chamados nem o marketing.'};
+const MAP={'c-com':'comercial','c-cs':'cs','c-sup':'suporte','c-fin':'financeiro','c-mkt':'mkt'};
+let tab='geral';
+function render(){
+  const role=document.getElementById('role').value,ok=ACESSO[role];
+  document.getElementById('dtabs').innerHTML=Object.entries(TABS).map(([k,t])=>`<button class="dtab" role="tab" data-k="${k}" aria-selected="${k===tab}">${t.n}</button>`).join('');
+  document.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;render()});
+  document.getElementById('dmain').innerHTML='<div class="kv">'+TABS[tab].kv.map(([l,v,a])=>`<div><small>${l}</small>${ok.includes(a)?`<b>${v}</b>`:'<span class="locked">🔒 sem acesso neste perfil</span>'}</div>`).join('')+'</div>';
+  document.getElementById('tl').innerHTML=TL.map(([d,c,a,t])=>`<li><span class="d">${d}</span><span class="t"><i class="${c}">${a}</i>${ok.includes(MAP[c])?t:'<span class="locked">🔒 restrito</span>'}</span></li>`).join('');
+  document.getElementById('rolenote').textContent=NOTE[role];
+}
+document.getElementById('role').onchange=render;render();
+
+function enc(d){return Object.keys(d).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(d[k])).join('&')}
+document.getElementById('demoForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,v=n=>f.elements[n].value.trim();
+  const areas=[...document.querySelectorAll('#h_areas input:checked')].map(i=>i.value).join(', ');
+  document.getElementById('h_areas_val').value=areas;
+  let m='';
+  if(!v('nome'))m='Informe o seu nome.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))m='Confira o e-mail, ele parece incompleto.';
+  else if(v('celular').replace(/\D/g,'').length<10)m='Informe o celular com DDD.';
+  else if(!v('empresa'))m='Informe o nome da empresa.';
+  else if(!document.getElementById('h_ok').checked)m='Para continuar, marque a autorização de uso dos dados.';
+  document.getElementById('h_err').textContent=m;if(m)return;
+  const data={'form-name':'demo-harbor',nome:v('nome'),cargo:v('cargo'),email:v('email'),celular:v('celular'),empresa:v('empresa'),tamanho:f.elements.tamanho.value,areas,'bot-field':f.elements['bot-field'].value};
+  document.getElementById('h_send').disabled=true;
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})}catch(_){}
+  f.hidden=true;document.getElementById('h_ok_msg').hidden=false;
+});
+</script>
+
+</body>
+</html>

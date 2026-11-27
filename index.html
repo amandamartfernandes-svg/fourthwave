@@ -110,6 +110,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .method span{font-family:var(--mono);font-size:.86rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--ink2)}
 .method span b{color:var(--mint);font-weight:500;margin-right:6px}
 
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.prod{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--ink2);display:flex;flex-direction:column;gap:12px;min-width:0}
+.prod .st{align-self:flex-start;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid rgba(95,227,181,.4);color:var(--mint)}
+.prod .st.soon{border-color:rgba(124,196,255,.4);color:var(--sky)}
+.prod h3{font-size:1.3rem}
+.prod p{color:var(--muted);font-size:.95rem}
+.prod .btn{margin-top:auto;align-self:flex-start}
+.prod.hl{border-color:rgba(95,227,181,.45);background:linear-gradient(180deg,rgba(95,227,181,.08),var(--ink2))}
+@media (max-width:900px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.prods{grid-template-columns:1fr}}
+/* fim produtos */
 /* ebook */
 .ebook{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:center}
 .ebook img{width:100%;max-width:320px;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid var(--line)}
@@ -157,6 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <a href="#negocios">Para negócios</a>
       <a href="#suporte">Para times de suporte</a>
       <a href="#como">Como funciona</a>
+      <a href="#produtos">Produtos</a>
       <a href="#sobre">Sobre</a>
     </nav>
     <a class="btn p" href="diagnostico.html">Diagnóstico gratuito</a>
@@ -242,6 +254,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
     <div class="method" aria-label="Etapas do método">
       <span><b>01</b>raio-x</span><span><b>02</b>escolha</span><span><b>03</b>base de respostas</span><span><b>04</b>assistente de IA</span><span><b>05</b>medida do resultado</span>
+    </div>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="wrap">
+    <span class="eyebrow">Produtos</span>
+    <h2 style="margin-top:12px;max-width:760px">Tudo o que a Fourth Wave faz pelo seu atendimento e pela sua operação</h2>
+    <div class="prods">
+      <article class="prod hl"><span class="st">GRATUITO</span><h3>Diagnóstico do atendimento</h3><p>Nove perguntas e três minutos para descobrir em que onda está o seu atendimento e quanto tempo a IA pode devolver para a equipe.</p><a class="btn p" href="diagnostico.html">Fazer o diagnóstico →</a></article>
+      <article class="prod"><span class="st">MENTORIA</span><h3>Suporte que Retém</h3><p>Quatro encontros individuais sobre IA no atendimento, experiência do cliente, experiência do usuário e comunicação com a liderança.</p><a class="btn s" href="https://ig.me/m/_fourthwave" target="_blank" rel="noopener">Quero saber mais</a></article>
+      <article class="prod"><span class="st soon">EM BREVE</span><h3>E-book Medir antes de automatizar</h3><p>O guia prático do método para colocar IA no atendimento com critério, com casos reais e modelos prontos.</p><a class="btn s" href="https://ig.me/m/_fourthwave" target="_blank" rel="noopener">Quero ser avisado</a></article>
+      <article class="prod"><span class="st soon">EM BREVE</span><h3>Sonar</h3><p>Auditoria de 100% das conversas do seu atendimento com IA, com nota em cinco eixos e os padrões que derrubam a qualidade do time.</p><a class="btn s" href="https://ig.me/m/_fourthwave" target="_blank" rel="noopener">Quero participar do piloto</a></article>
+      <article class="prod hl"><span class="st soon">EM CONSTRUÇÃO</span><h3>Harbor</h3><p>A plataforma de operações que junta comercial, CS, suporte, financeiro e marketing na página de cada cliente.</p><a class="btn p" href="harbor.html">Ver a demonstração →</a></article>
     </div>
   </div>
 </section>

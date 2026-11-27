@@ -154,10 +154,8 @@ p{margin:0}
       <div class="scope" id="rScope"></div>
       <div class="card" style="margin-top:28px">
         <h2>Vamos colocar isso em prática?</h2>
-        <p class="muted" style="margin-top:8px">Clique no botão abaixo. A conversa abre com uma mensagem pronta e o resumo do seu diagnóstico, e você só precisa enviar.</p>
-        <div class="preview" id="rMsg"></div>
-        <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn p" id="ctaChat" href="#" target="_blank" rel="noopener">Quero conversar sobre o meu diagnóstico →</a><a class="btn s" href="index.html">Conhecer a Fourth Wave</a></div>
-        <p class="small" id="ctaHint" style="margin-top:12px"></p>
+        <p class="muted" style="margin-top:8px">O seu diagnóstico já chegou para a nossa equipe. Clique no botão para abrir o nosso direct no Instagram e marcar a sua conversa.</p>
+        <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn p" href="https://ig.me/m/_fourthwave" target="_blank" rel="noopener">Falar com a Fourth Wave no Instagram →</a><a class="btn s" href="index.html">Conhecer a Fourth Wave</a></div>
       </div>
       <p class="small" style="margin-top:16px">As horas são uma estimativa a partir das suas respostas e servem como ponto de partida para a conversa.</p>
     </section>
@@ -165,8 +163,6 @@ p{margin:0}
 </main>
 
 <script>
-// Número do WhatsApp comercial com DDI e DDD, só dígitos (ex.: '5527999990000'). Vazio = usa o Instagram.
-const WHATS='';
 const Q=[
  {id:'tipo',t:'Qual é o tipo do seu negócio?',o:['Restaurante, padaria ou lanchonete','Loja ou comércio','Franquia','Distribuidora ou atacado','Serviços','Outro']},
  {id:'canais',t:'Por onde os clientes mais falam com você?',h:'Pode marcar mais de uma opção.',m:true,o:['WhatsApp','Instagram','Telefone','Site ou e-mail','Aplicativos de entrega']},
@@ -262,20 +258,6 @@ $('#leadForm').addEventListener('submit',async e=>{
   const f3=['Treinamento rápido da equipe para trabalhar junto com a IA','Acompanhamento do tempo de resposta e das conversas que viram venda','Ajustes finos a partir do que os clientes mais perguntam'];
   const fases=[['FASE 1','Semana 1',f1],['FASE 2','Semanas 2 e 3',f2],['FASE 3','Mês 2',f3]];
   $('#rScope').innerHTML=fases.map(f=>`<div class="phase"><div class="when">${f[0]}<b>${f[1]}</b></div><ul>${f[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-  const neg=$('#f_neg').value.trim();
-  const msgTxt=`Oi! Sou ${nome}${neg?', da '+neg:''}. Fiz o diagnóstico da Fourth Wave: meu atendimento está na onda ${r.onda}, com cerca de ${r.horas} horas por mês em perguntas repetidas. Quero conversar sobre o escopo sugerido para o meu negócio.`;
-  $('#rMsg').textContent=msgTxt;
-  const cta=$('#ctaChat');
-  if(WHATS){
-    cta.href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msgTxt)}`;
-    cta.textContent='Enviar no WhatsApp →';
-    $('#ctaHint').textContent='O WhatsApp abre com a mensagem pronta. É só tocar em enviar.';
-  }else{
-    cta.href='https://ig.me/m/_fourthwave';
-    cta.textContent='Copiar a mensagem e abrir o Instagram →';
-    $('#ctaHint').textContent='A mensagem é copiada ao clicar. No Instagram, é só colar e enviar.';
-    cta.addEventListener('click',()=>{try{navigator.clipboard.writeText(msgTxt).catch(()=>{})}catch(_){}});
-  }
   show('result');
 });
 </script>
