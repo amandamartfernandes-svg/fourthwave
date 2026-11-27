@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ativar lembrete · Fourth Wave</title>
+<meta name="description" content="Receba um lembrete na sua agenda: post novo da Fourth Wave na segunda, 30/11, às 12h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#0A1311;--surface:#0F1C19;--fg:#EAF4F0;--muted:#9FBDB2;--mint:#5FE3B5;--rule:rgba(234,244,240,.14)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--fg);font-family:"IBM Plex Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.c{width:100%;max-width:460px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px "Archivo";font-stretch:118%}
+.lbl{font:500 12px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:40px;display:block}
+.lbl b{color:var(--mint);font-weight:500}
+h1{font:800 40px/1.02 "Archivo";font-stretch:118%;letter-spacing:-.02em;margin:14px 0 0}
+h1 em{font:400 italic 1.14em/.9 "Instrument Serif";letter-spacing:0;color:var(--mint)}
+p{color:var(--muted);font-size:17px;line-height:1.5;margin:16px 0 0}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+a.b{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--fg);border:1px solid var(--rule);background:var(--surface);padding:18px 20px;border-radius:4px;font-weight:600;font-size:17px}
+a.b.main{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+a.b span{font:500 12px "IBM Plex Mono";letter-spacing:.08em;opacity:.75}
+.ig{display:block;margin-top:28px;color:var(--muted);font-size:15px}
+.ig a{color:var(--fg)}
+</style></head><body>
+<div class="c">
+ <div class="brand"><svg viewBox="0 0 44 30" width="34" height="23" fill="none"><path d="M2 26c7 0 11-4 20-4s13 4 20 4" stroke="#2C4A42" stroke-width="2.2" stroke-linecap="round"/><path d="M2 19c7 0 11-4 20-4s13 4 20 4" stroke="#3B6A5D" stroke-width="2.2" stroke-linecap="round"/><path d="M2 12c7 0 11-4 20-4s13 4 20 4" stroke="#4E9A82" stroke-width="2.2" stroke-linecap="round"/><path d="M2 5c7 0 11-4 20-4s13 4 20 4" stroke="#5FE3B5" stroke-width="2.6" stroke-linecap="round"/></svg>fourth wave</div>
+ <span class="lbl"><b>Segunda, 30/11</b> / 12h</span>
+ <h1>Ative o lembrete do post <em>novo</em></h1>
+ <p>O que a IA pode responder no seu negócio? Escolha a sua agenda e a gente te avisa na hora em que o post sair.</p>
+ <div class="btns">
+  <a class="b" id="ios" href="lembrete.ics">Agenda do iPhone ou Outlook <span>.ICS</span></a>
+  <a class="b" id="gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Post%20novo%20da%20Fourth%20Wave&dates=20261130T150000Z/20261130T151500Z&details=O%20que%20a%20IA%20pode%20responder%20no%20seu%20neg%C3%B3cio%3F%20O%20post%20sai%20%C3%A0s%2012h%20em%20instagram.com%2F_fourthwave&location=https%3A%2F%2Fwww.instagram.com%2F_fourthwave%2F" target="_blank" rel="noopener">Google Agenda <span>ANDROID</span></a>
+ </div>
+ <span class="ig">Ou siga <a href="https://www.instagram.com/_fourthwave/">@_fourthwave</a> e ative as notificações do perfil.</span>
+</div>
+<script>
+// destaca o botão certo para o celular de quem abriu
+var ua=navigator.userAgent||'';
+var isApple=/iPhone|iPad|iPod|Macintosh/.test(ua);
+document.getElementById(isApple?'ios':'gcal').classList.add('main');
+if(!isApple){var b=document.querySelector('.btns');b.insertBefore(document.getElementById('gcal'),b.firstChild);}
+</script>
+</body></html>

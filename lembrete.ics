@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fourth Wave//Lembrete//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:post-2026-11-30@fourthwavebr.netlify.app
+DTSTAMP:20261127T200000Z
+DTSTART:20261130T150000Z
+DTEND:20261130T151500Z
+SUMMARY:Post novo da Fourth Wave
+DESCRIPTION:O que a IA pode responder no seu negócio? O post novo sai às 12h em instagram.com/_fourthwave
+URL:https://www.instagram.com/_fourthwave/
+LOCATION:https://www.instagram.com/_fourthwave/
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:Post novo da Fourth Wave em 5 minutos
+END:VALARM
+END:VEVENT
+END:VCALENDAR
