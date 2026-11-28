@@ -232,6 +232,7 @@ const TXT={
  3:'O seu negócio já está em vários canais, e o desafio agora é dar conta de todos sem sobrecarregar a equipe. A IA entra para assumir o que se repete e organizar o que precisa de gente.',
  4:'Você já está na quarta onda. O próximo passo é medir e ajustar: ver o que a IA resolve, onde ela passa para a equipe e como isso aparece em vendas e satisfação.'
 };
+const LEADS_URL='https://script.google.com/macros/s/AKfycbyw3bnh4OjWWi5QH4OJX836geHOC0mqKUYSJ3_oidzCREhcygFvU7YHp1Op7pmoWvxx/exec';
 function enc(d){return Object.keys(d).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(d[k])).join('&')}
 $('#leadForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -248,7 +249,10 @@ $('#leadForm').addEventListener('submit',async e=>{
     perguntas_repetidas:(A.perguntas_repetidas||[]).join(', '),fora_do_horario:A.fora_do_horario||'',automacao:A.automacao||'',maior_dor:A.maior_dor||'',
     onda:'Onda '+r.onda,pontuacao:r.s,horas_mes:r.horas,consentimento:'sim','bot-field':$('#f_bot').value};
   $('#send').disabled=true;$('#send').textContent='Um momento…';
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})}catch(_){}
+  data.pagina=location.hostname;
+  // leads vão para a planilha do Google (Apps Script); a Netlify fica como reserva enquanto o endereço antigo existir
+  try{if(LEADS_URL)await fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})}catch(_){}
+  if(/netlify\.app$/.test(location.hostname)){try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})}catch(_){}}
   const primeiro=nome.split(' ')[0];
   $('#rTitle').innerHTML=`${primeiro}, o seu atendimento está na <span class="g">onda ${r.onda}</span>`;
   $('#rText').textContent=TXT[r.onda];
