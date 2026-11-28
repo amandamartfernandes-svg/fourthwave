@@ -13,25 +13,34 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fourthwavebr.netlify.app/blog/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="blog.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="logo" href="../" aria-label="Fourth Wave, início">
-      <svg viewBox="0 0 52 34" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5FE3B5"/><stop offset="1" stop-color="#7CC4FF"/></linearGradient></defs><path d="M3 30c8 0 12-4 23-4s15 4 23 4" stroke="#2C4A42" stroke-width="3.4" stroke-linecap="round"/><path d="M3 22c8 0 12-4 23-4s15 4 23 4" stroke="#3B6A5D" stroke-width="3.4" stroke-linecap="round"/><path d="M3 14c8 0 12-4 23-4s15 4 23 4" stroke="#4E9A82" stroke-width="3.4" stroke-linecap="round"/><path d="M3 6c8 0 12-4 23-4s15 4 23 4" stroke="url(#lg)" stroke-width="3.8" stroke-linecap="round"/></svg>
-      <span>fourth <span class="g">wave</span></span>
-    </a>
-    <nav class="links" aria-label="Seções">
-      <a href="../#negocios">Para negócios</a>
-      <a href="../#suporte">Para times de suporte</a>
-      <a href="../#produtos">Produtos</a>
-      <a href="./" aria-current="page">Blog</a>
-    </nav>
+<div class="mtop">
+  <a class="logo" href="../" aria-label="Fourth Wave, início"><svg viewBox="0 0 52 34" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5FE3B5"/><stop offset="1" stop-color="#7CC4FF"/></linearGradient></defs><path d="M3 30c8 0 12-4 23-4s15 4 23 4" stroke="#2C4A42" stroke-width="3.4" stroke-linecap="round"/><path d="M3 22c8 0 12-4 23-4s15 4 23 4" stroke="#3B6A5D" stroke-width="3.4" stroke-linecap="round"/><path d="M3 14c8 0 12-4 23-4s15 4 23 4" stroke="#4E9A82" stroke-width="3.4" stroke-linecap="round"/><path d="M3 6c8 0 12-4 23-4s15 4 23 4" stroke="url(#lg)" stroke-width="3.8" stroke-linecap="round"/></svg><span>fourth <span class="g">wave</span></span></a>
+  <button class="burger" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-lateral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div>
+<aside class="side" id="menu-lateral" aria-label="Menu do site">
+  <a class="logo" href="../" aria-label="Fourth Wave, início"><svg viewBox="0 0 52 34" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5FE3B5"/><stop offset="1" stop-color="#7CC4FF"/></linearGradient></defs><path d="M3 30c8 0 12-4 23-4s15 4 23 4" stroke="#2C4A42" stroke-width="3.4" stroke-linecap="round"/><path d="M3 22c8 0 12-4 23-4s15 4 23 4" stroke="#3B6A5D" stroke-width="3.4" stroke-linecap="round"/><path d="M3 14c8 0 12-4 23-4s15 4 23 4" stroke="#4E9A82" stroke-width="3.4" stroke-linecap="round"/><path d="M3 6c8 0 12-4 23-4s15 4 23 4" stroke="url(#lg)" stroke-width="3.8" stroke-linecap="round"/></svg><span>fourth <span class="g">wave</span></span></a>
+  <nav class="menu">
+      <span class="lbl">Menu</span>
+      <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</a>
+      <a href="../negocios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v10h16V9M9 19v-5h6v5"/></svg>Para o seu negócio</a>
+      <a href="../suporte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5zM19 18c0 1.5-2 2.5-5 2.5"/></svg>Para times de suporte</a>
+      <a href="../produtos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Produtos</a>
+      <span class="lbl">Conteúdo</span>
+      <a href="../blog/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>Blog</a>
+      <a href="../sobre.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3 0 4-2 7-2s4 2 7 2 4-2 4-2M3 10c3 0 4-2 7-2s4 2 7 2 4-2 4-2"/></svg>Sobre</a>
+  </nav>
+  <div class="foot">
     <a class="btn p" href="../diagnostico.html">Diagnóstico gratuito</a>
+    <small><a href="https://www.instagram.com/_fourthwave/" target="_blank" rel="noopener">@_fourthwave</a></small>
   </div>
-</header>
+</aside>
+<div class="scrim" aria-hidden="true"></div>
+<div class="main">
 
 <div class="blog-head">
   <div class="wrap">
@@ -67,8 +76,16 @@
 <footer>
   <div class="wrap">
     <span>fourth wave · atendimento com IA, sem perder o humano</span>
-    <a href="https://www.instagram.com/_fourthwave/" style="text-decoration:none">instagram.com/_fourthwave</a>
+    <a href="https://www.instagram.com/_fourthwave/" target="_blank" rel="noopener">instagram.com/_fourthwave</a>
   </div>
 </footer>
+</div>
+<script>
+(function(){var b=document.querySelector('.burger'),s=document.querySelector('.scrim');
+function t(o){document.body.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(){t(!document.body.classList.contains('open'))});
+s.addEventListener('click',function(){t(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});})();
+</script>
 </body>
 </html>
