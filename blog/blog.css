@@ -78,5 +78,3 @@ article.read a{color:var(--mint);text-underline-offset:3px}
 .next{max-width:720px;margin:0 auto 88px;border-top:1px solid var(--line);padding-top:28px}
 .next a{display:block;text-decoration:none;margin-top:10px;font-family:var(--display);font-weight:600;font-size:1.1rem}
 .next a:hover{color:var(--mint)}
-footer{padding-block:32px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--dim)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
